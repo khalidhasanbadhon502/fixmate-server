@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# FixMate Server 🛠️
 
-## Getting Started
+Backend REST API and Stripe Webhook service for **FixMate**. Built with Node.js, Express.js, MongoDB (Mongoose), and the Stripe API, it handles service creation, booking workflows, role-based access, and secure payment verification.
 
-First, run the development server:
+- **Live Client URL:** https://fixmate-woad.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Tech Stack
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- **Runtime & Framework:** Node.js (ES Modules), Express.js
+- **Database:** MongoDB & Mongoose ORM
+- **Payment Gateway:** Stripe (Checkout Session & Webhook)
+- **Middleware & Security:** CORS, Dotenv, Raw-body Parser
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🛠️ Features & Core Responsibilities
 
-To learn more about Next.js, take a look at the following resources:
+- **Service Management:** Create new repair services, list approved services, and update admin approval status (`pending`, `approved`, `rejected`).
+- **Booking Management:** Create bookings, assign technicians, and track job statuses (`pending`, `assigned`, `in_progress`, `completed`, `cancelled`).
+- **Stripe Webhook Integration:** Uses `express.raw()` middleware to verify Stripe webhook signatures and automatically marks booking payments as `paid` upon `checkout.session.completed`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Project Structure
 
-## Deploy on Vercel
+```text
+fixmate-server/
+├── node_modules/
+├── .env
+├── .gitignore
+├── index.js
+├── package.json
+└── README.md
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
